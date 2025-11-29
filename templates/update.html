@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager - Update Task</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <header>
+        <h1>Task Management System</h1>
+    </header>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/add">Add Task</a>
+        <a href="/tasks">View Tasks</a>
+        <a href="/update">Update Task</a>
+        <a href="/delete">Delete Task</a>
+    </nav>
+    <div class="container">
+        <h2>Update Task</h2>
+
+        {% if message %}
+        <div class="message">{{ message }}</div>
+        {% endif %}
+
+        <!-- Step 1: Find Task -->
+        <form action="/update" method="POST">
+            <label for="task_id">Enter Task ID to Update:</label>
+            <input type="number" id="task_id" name="task_id" required>
+            <button type="submit" name="find_id" value="true">Find Task</button>
+        </form>
+
+        <!-- Step 2: Update Details (Only shown if task is found) -->
+        {% if task %}
+        <hr>
+        <h3>Editing Task: {{ task.title }} (ID: {{ task.task_id }})</h3>
+        <form action="/update" method="POST">
+            <input type="hidden" name="task_id" value="{{ task.task_id }}">
+
+            <label for="description">New Description:</label>
+            <textarea id="description" name="description" rows="4" required>{{ task.description }}</textarea>
+
+            <label>
+                <input type="checkbox" name="completed" {% if task.status=='Completed' %}checked{% endif %}>
+                Mark as Completed
+            </label>
+
+            <button type="submit" name="update_task" value="true">Update Task</button>
+        </form>
+        {% endif %}
+    </div>
+</body>
+
+</html>

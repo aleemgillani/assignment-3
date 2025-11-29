@@ -1,0 +1,14 @@
+[
+    {
+        "task_id": 1,
+        "title": "Complete Assignment 3",
+        "description": "Finish the Flask Task Manager implementation.",
+        "status": "Pending"
+    },
+    {
+        "task_id": 2,
+        "title": "Study for Exams",
+        "description": "Revise Full Stack Development slides.",
+        "status": "Pending"
+    }
+]
