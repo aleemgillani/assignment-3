@@ -5,29 +5,46 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Task Manager - Home</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
     <header>
-        <h1>Task Management System</h1>
+        <h1>✨ Task Management System</h1>
     </header>
     <nav>
-        <a href="/">Home</a>
-        <a href="/add">Add Task</a>
-        <a href="/tasks">View Tasks</a>
-        <a href="/update">Update Task</a>
-        <a href="/delete">Delete Task</a>
+        <a href="/"><i class="fas fa-home"></i> Home</a>
+        <a href="/add"><i class="fas fa-plus-circle"></i> Add Task</a>
+        <a href="/tasks"><i class="fas fa-list-check"></i> View Tasks</a>
+        <a href="/update"><i class="fas fa-edit"></i> Update Task</a>
+        <a href="/delete"><i class="fas fa-trash-alt"></i> Delete Task</a>
     </nav>
     <div class="container">
-        <h2>Welcome to the Task Manager</h2>
-        <p>This is a simple application to manage your daily tasks. Use the navigation menu to add, view, update, or delete tasks.</p>
+        <h2>Welcome to Your Task Manager</h2>
+        <p>Streamline your productivity with our intuitive task management system. Organize, track, and complete your tasks efficiently.</p>
         
-        <h3>Features:</h3>
-        <ul>
-            <li>Add new tasks with title and description</li>
-            <li>View all tasks in a list</li>
-            <li>Update task details and status</li>
-            <li>Delete unwanted tasks</li>
-        </ul>
+        <h3>🚀 Key Features</h3>
+        <div class="features">
+            <div class="feature-card">
+                <i class="fas fa-plus-circle"></i>
+                <h4>Add Tasks</h4>
+                <p>Create new tasks with detailed descriptions</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-list-check"></i>
+                <h4>View All</h4>
+                <p>See all your tasks at a glance</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-edit"></i>
+                <h4>Update</h4>
+                <p>Modify and mark tasks as complete</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-trash-alt"></i>
+                <h4>Delete</h4>
+                <p>Remove completed or unwanted tasks</p>
+            </div>
+        </div>
     </div>
 </body>
 </html>

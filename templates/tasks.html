@@ -6,46 +6,50 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Task Manager - View Tasks</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
 <body>
     <header>
-        <h1>Task Management System</h1>
+        <h1>✨ Task Management System</h1>
     </header>
     <nav>
-        <a href="/">Home</a>
-        <a href="/add">Add Task</a>
-        <a href="/tasks">View Tasks</a>
-        <a href="/update">Update Task</a>
-        <a href="/delete">Delete Task</a>
+        <a href="/"><i class="fas fa-home"></i> Home</a>
+        <a href="/add"><i class="fas fa-plus-circle"></i> Add Task</a>
+        <a href="/tasks"><i class="fas fa-list-check"></i> View Tasks</a>
+        <a href="/update"><i class="fas fa-edit"></i> Update Task</a>
+        <a href="/delete"><i class="fas fa-trash-alt"></i> Delete Task</a>
     </nav>
     <div class="container">
-        <h2>All Tasks</h2>
+        <h2>📋 All Tasks</h2>
         {% if tasks %}
-        <table>
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Title</th>
-                    <th>Description</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for task in tasks %}
-                <tr>
-                    <td>{{ task.task_id }}</td>
-                    <td>{{ task.title }}</td>
-                    <td>{{ task.description }}</td>
-                    <td class="{{ 'status-completed' if task.status == 'Completed' else 'status-pending' }}">
-                        {{ task.status }}
-                    </td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+        <p style="color: var(--text-light); margin-bottom: 2rem;">You have <strong>{{ tasks|length }}</strong> task(s)
+            in your list.</p>
+
+        <div class="task-grid">
+            {% for task in tasks %}
+            <div class="task-card">
+                <span class="task-id">#{{ task.task_id }}</span>
+                <h3>{{ task.title }}</h3>
+                <p>{{ task.description }}</p>
+                <div style="margin-top: 1rem;">
+                    <span class="{{ 'status-completed' if task.status == 'Completed' else 'status-pending' }}">
+                        {% if task.status == 'Completed' %}
+                        <i class="fas fa-check-circle"></i> Completed
+                        {% else %}
+                        <i class="fas fa-clock"></i> Pending
+                        {% endif %}
+                    </span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
         {% else %}
-        <p>No tasks found. <a href="/add">Add a new task</a>.</p>
+        <div class="empty-state">
+            <h3>📭 No Tasks Yet</h3>
+            <p>You haven't created any tasks yet. Start by adding your first task!</p>
+            <a href="/add" class="btn"><i class="fas fa-plus-circle"></i> Add Your First Task</a>
+        </div>
         {% endif %}
     </div>
 </body>

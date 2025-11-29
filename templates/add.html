@@ -1,33 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Task Manager - Add Task</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
+
 <body>
     <header>
-        <h1>Task Management System</h1>
+        <h1>✨ Task Management System</h1>
     </header>
     <nav>
-        <a href="/">Home</a>
-        <a href="/add">Add Task</a>
-        <a href="/tasks">View Tasks</a>
-        <a href="/update">Update Task</a>
-        <a href="/delete">Delete Task</a>
+        <a href="/"><i class="fas fa-home"></i> Home</a>
+        <a href="/add"><i class="fas fa-plus-circle"></i> Add Task</a>
+        <a href="/tasks"><i class="fas fa-list-check"></i> View Tasks</a>
+        <a href="/update"><i class="fas fa-edit"></i> Update Task</a>
+        <a href="/delete"><i class="fas fa-trash-alt"></i> Delete Task</a>
     </nav>
     <div class="container">
-        <h2>Add New Task</h2>
+        <h2>➕ Add New Task</h2>
+        <p>Create a new task and add it to your task list.</p>
         <form action="/add" method="POST">
-            <label for="title">Task Title:</label>
-            <input type="text" id="title" name="title" required>
-            
-            <label for="description">Description:</label>
-            <textarea id="description" name="description" rows="4" required></textarea>
-            
-            <button type="submit">Add Task</button>
+            <div class="form-group">
+                <label for="title"><i class="fas fa-heading"></i> Task Title:</label>
+                <input type="text" id="title" name="title" placeholder="Enter task title" required>
+            </div>
+
+            <div class="form-group">
+                <label for="description"><i class="fas fa-align-left"></i> Description:</label>
+                <textarea id="description" name="description" rows="4" placeholder="Enter task description"
+                    required></textarea>
+            </div>
+
+            <button type="submit"><i class="fas fa-plus-circle"></i> Add Task</button>
         </form>
     </div>
 </body>
+
 </html>

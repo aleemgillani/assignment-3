@@ -1,14 +1,26 @@
 [
     {
-        "task_id": 1,
-        "title": "Complete Assignment 3",
-        "description": "Finish the Flask Task Manager implementation.",
-        "status": "Pending"
-    },
-    {
         "task_id": 2,
         "title": "Study for Exams",
         "description": "Revise Full Stack Development slides.",
+        "status": "Completed"
+    },
+    {
+        "task_id": 3,
+        "title": "Complete UI Enhancement",
+        "description": "Test the new modern UI design with gradients and animations",
+        "status": "Pending"
+    },
+    {
+        "task_id": 4,
+        "title": "Assignment 4",
+        "description": "want to complete this task before 3 dec",
+        "status": "Pending"
+    },
+    {
+        "task_id": 5,
+        "title": "Complete this assignment before today ",
+        "description": "i want to complete this assignment before todays wvening \r\n",
         "status": "Pending"
     }
 ]
